@@ -12,7 +12,7 @@ const envSchema = z.object({
   DATABASE_URL: z
     .string()
     .url()
-    .default("postgresql://nightwatch:nightwatch@localhost:5432/nightwatch"),
+    .default("postgresql://localhost:5432/nightwatch"),
 
   GITHUB_TOKEN: optionalNonEmpty,
   GITHUB_APP_ID: optionalNonEmpty,

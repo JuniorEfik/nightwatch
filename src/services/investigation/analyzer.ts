@@ -268,12 +268,8 @@ export async function buildInvestigationReport(
         draft = merged;
         analysisSource = "llm_assisted";
       }
-    } catch (error) {
-      if (error instanceof DiagnosisConsistencyError) {
-        // LLM returned an inconsistent diagnosis: fall back to deterministic analysis.
-      } else {
-        // LLM failure is non-fatal; deterministic analysis stands.
-      }
+    } catch {
+      // LLM failure (including an inconsistent diagnosis) is non-fatal; deterministic analysis stands.
     }
   }
 

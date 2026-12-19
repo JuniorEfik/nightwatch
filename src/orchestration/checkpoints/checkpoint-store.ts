@@ -143,7 +143,7 @@ export class CheckpointStore {
     return readdirSync(dir)
       .filter((name) => name.endsWith(".json"))
       .map((name) => name.slice(0, -".json".length))
-      .sort();
+      .sort((a, b) => a.localeCompare(b));
   }
 
   delete(taskId: string): void {

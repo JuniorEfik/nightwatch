@@ -150,8 +150,7 @@ async function main(): Promise<void> {
     logger,
     githubClient,
     localRepoPath: localClonePath,
-    memory,
-    ...(env.SONAR_TOKEN ? {} : {})
+    memory
   });
 
   const worktreeManager = new SafeGitWorktreeManager({ defaultBranch: metadata.defaultBranch });

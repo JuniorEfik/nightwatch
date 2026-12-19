@@ -315,7 +315,9 @@ export function readRecoveryEventsFromRuns(runsDir: string): Array<{
   result: string;
 }> {
   if (!existsSync(runsDir)) return [];
-  const files = readdirSync(runsDir).filter((name) => name.endsWith("-recovery-events.jsonl")).sort();
+  const files = readdirSync(runsDir)
+    .filter((name) => name.endsWith("-recovery-events.jsonl"))
+    .sort((a, b) => a.localeCompare(b));
   const events: Array<{ timestamp: string; taskId?: string; operation: string; result: string }> = [];
   for (const file of files) {
     const content = readFileSync(join(runsDir, file), "utf8");

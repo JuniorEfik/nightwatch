@@ -307,7 +307,7 @@ export class TirionExecutor {
     if (!result) {
       return {
         sessionId: completed.id,
-        status: completed.status === "failed" ? "failed" : "failed",
+        status: "failed",
         exitCode: -1,
         stdout: "",
         stderr: completed.error ?? "Tirion session produced no result",

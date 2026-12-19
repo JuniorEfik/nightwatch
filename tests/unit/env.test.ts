@@ -6,7 +6,7 @@ describe("environment validation", () => {
     const env = parseEnv({});
     expect(env.NODE_ENV).toBe("development");
     expect(env.LOG_LEVEL).toBe("info");
-    expect(env.DATABASE_URL).toContain("postgresql://nightwatch:nightwatch@localhost:5432/nightwatch");
+    expect(env.DATABASE_URL).toContain("postgresql://localhost:5432/nightwatch");
     expect(env.TIRION_BIN).toBe("tirion");
     expect(env.TIRION_ACCESS_LEVEL).toBe("workspace");
     expect(env.NIGHTWATCH_POLL_INTERVAL_MS).toBe(300_000);

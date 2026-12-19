@@ -207,7 +207,7 @@ export class SafeGitWorktreeManager {
         files.add(filePath);
       }
     }
-    return [...files].sort();
+    return [...files].sort((a, b) => a.localeCompare(b));
   }
 
   async captureDiff(worktreePath: string): Promise<string> {

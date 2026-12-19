@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { redactSecrets } from "../../logging/logger.js";
@@ -103,7 +104,7 @@ function runOneCommand(
       env: {
         PATH: process.env.PATH ?? "",
         HOME: process.env.HOME ?? "",
-        TMPDIR: process.env.TMPDIR ?? "/tmp",
+        TMPDIR: process.env.TMPDIR ?? tmpdir(),
         CI: "1",
         FORCE_COLOR: "0"
       },

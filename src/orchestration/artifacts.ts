@@ -126,7 +126,7 @@ export class FileArtifactStore implements ArtifactStore {
     if (!existsSync(dir)) return [];
     const files = readdirSync(dir)
       .filter((name) => name.endsWith(".json"))
-      .sort();
+      .sort((a, b) => a.localeCompare(b));
     const results: StoredArtifact<T>[] = [];
     for (const file of files) {
       const raw = readFileSync(join(dir, file), "utf8");
@@ -150,7 +150,7 @@ export class FileArtifactStore implements ArtifactStore {
     return readdirSync(tasksDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => entry.name)
-      .sort();
+      .sort((a, b) => a.localeCompare(b));
   }
 }
 

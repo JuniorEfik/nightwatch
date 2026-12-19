@@ -15,7 +15,8 @@ export interface DiffPolicyResult {
 }
 
 function pathMatchesAllowed(changed: string, allowed: string): boolean {
-  const cleanAllowed = allowed.replace(/\/+$/, "");
+  let cleanAllowed = allowed;
+  while (cleanAllowed.endsWith("/")) cleanAllowed = cleanAllowed.slice(0, -1);
   if (!cleanAllowed) return false;
   if (changed === cleanAllowed) return true;
   if (cleanAllowed.includes("*")) {

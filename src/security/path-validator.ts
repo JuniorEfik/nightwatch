@@ -69,7 +69,8 @@ export function isForbiddenRepoPath(
     if (pattern.test(normalized)) return true;
   }
   for (const forbidden of extraForbidden) {
-    const cleaned = forbidden.replace(/\/+$/, "");
+    let cleaned = forbidden;
+    while (cleaned.endsWith("/")) cleaned = cleaned.slice(0, -1);
     if (cleaned && (normalized === cleaned || normalized.startsWith(`${cleaned}/`))) {
       return true;
     }

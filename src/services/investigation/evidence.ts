@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import {
   PathValidationError,
   isForbiddenRepoPath,
@@ -49,7 +50,7 @@ const ERROR_LINE_PATTERN =
   /\b(error|failed|failure|exception|assertionerror|typeerror|syntaxerror|referenceerror|rangeerror|expected|received|exit code|err_|cannot find|not found|unhandled|panic|fatal)\b|not ok|!==/i;
 const STACK_FRAME_PATTERN = /^\s*at\s+/;
 const FILE_URL_PATTERN = /file:\/\/([^\s)'"\]]+)/g;
-const TAP_LOCATION_PATTERN = /^\s*location:\s*['"]?([^'"]+?)['"]?\s*$/;
+const TAP_LOCATION_PATTERN = /^\s*location:\s*['"]?([^'"]+)['"]?\s*$/;
 
 export const StackFrameSchema = z.object({
   file: z.string().min(1),
@@ -104,14 +105,15 @@ function isLikelyNoisePath(filePath: string): boolean {
   if (normalized.startsWith("node_modules/") || normalized.includes("/node_modules/")) return true;
   if (normalized.startsWith("node:") || normalized.startsWith("internal/")) return true;
   if (normalized.startsWith("dist/") || normalized.startsWith(".next/")) return true;
-  if (normalized.startsWith("/") && (normalized.startsWith("/usr/") || normalized.startsWith("/home/") || normalized.startsWith("/tmp/"))) {
+  const osTmpRoot = tmpdir().endsWith("/") ? tmpdir() : `${tmpdir()}/`;
+  if (normalized.startsWith("/") && (normalized.startsWith("/usr/") || normalized.startsWith("/home/") || normalized.startsWith(osTmpRoot))) {
     return true;
   }
   return false;
 }
 
 export function normalizeCandidateFilePath(rawPath: string, repoRoot?: string): string | undefined {
-  let trimmed = rawPath.trim().replace(/^[("'`]+|[)"'`]+$/g, "");
+  let trimmed = rawPath.trim().replace(/^[("'`]+/, "").replace(/[)"'`]+$/, "");
   if (trimmed.startsWith("file://")) {
     try {
       trimmed = decodeURIComponent(trimmed.slice("file://".length));
@@ -124,7 +126,8 @@ export function normalizeCandidateFilePath(rawPath: string, repoRoot?: string): 
 
   if (trimmed.startsWith("/")) {
     if (!repoRoot) return undefined;
-    const root = repoRoot.replace(/\/+$/, "");
+    let root = repoRoot;
+    while (root.endsWith("/")) root = root.slice(0, -1);
     if (trimmed.startsWith(`${root}/`)) {
       trimmed = trimmed.slice(root.length + 1);
     } else {
@@ -273,8 +276,8 @@ export function extractLogEvidence(rawLog: string, options: ExtractLogEvidenceOp
   return {
     errorLines,
     stackFrames,
-    candidateFiles: [...fileSet].sort(),
-    affectedTestFiles: [...testSet].sort(),
+    candidateFiles: [...fileSet].sort((a, b) => a.localeCompare(b)),
+    affectedTestFiles: [...testSet].sort((a, b) => a.localeCompare(b)),
     warnings
   };
 }
@@ -322,7 +325,7 @@ export function discoverImportedSourceFiles(
       }
     }
   }
-  return [...discovered].sort();
+  return [...discovered].sort((a, b) => a.localeCompare(b));
 }
 
 function normalizePosix(input: string): string | undefined {

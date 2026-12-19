@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assertSafeCommand, CommandNotAllowedError } from "../../security/command-allowlist.js";
@@ -97,7 +98,7 @@ export function reproduceFailure(input: RunReproductionInput): Promise<Reproduct
         env: {
           PATH: process.env.PATH ?? "",
           HOME: process.env.HOME ?? "",
-          TMPDIR: process.env.TMPDIR ?? "/tmp",
+          TMPDIR: process.env.TMPDIR ?? tmpdir(),
           CI: "1",
           NODE_ENV: "test"
         },

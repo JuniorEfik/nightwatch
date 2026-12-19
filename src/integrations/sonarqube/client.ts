@@ -39,7 +39,9 @@ function defaultSleep(ms: number): Promise<void> {
 }
 
 function normalizeHost(hostUrl: string): string {
-  return hostUrl.replace(/\/+$/, "");
+  let host = hostUrl;
+  while (host.endsWith("/")) host = host.slice(0, -1);
+  return host;
 }
 
 /** Include the underlying cause (e.g. ENOTFOUND/EAI_AGAIN/ECONNRESET) that fetch hides behind "fetch failed". */
