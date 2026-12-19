@@ -1,0 +1,7 @@
+{
+  "monitor": 1,
+  "investigate": 1,
+  "engineer": 2,
+  "verify": 1,
+  "pr": 1
+}

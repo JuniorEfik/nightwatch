@@ -1,0 +1,18 @@
+{
+  "sessionId": "nw-session-1797604118172",
+  "repositoryFullName": "JuniorEfik/nightwatch-sandbox",
+  "status": "stopped",
+  "startedAt": "2026-12-18T14:28:38.225Z",
+  "endedAt": "2026-12-18T14:44:43.999Z",
+  "cyclesCompleted": 2,
+  "tasksProcessed": 1,
+  "recoveries": 0,
+  "recoveryCount": 0,
+  "taskStates": [
+    {
+      "taskId": "nw-1bb5453c963a35fd",
+      "status": "failed",
+      "updatedAt": "2026-12-18T14:38:09.503Z"
+    }
+  ]
+}

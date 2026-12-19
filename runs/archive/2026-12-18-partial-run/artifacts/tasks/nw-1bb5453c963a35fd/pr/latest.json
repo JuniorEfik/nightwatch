@@ -1,0 +1,13 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "pr",
+  "savedAt": "2026-12-18T07:56:30.040Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "created": true,
+    "githubPrId": "5903122749",
+    "githubPrNumber": 2,
+    "githubPrUrl": "https://github.com/JuniorEfik/nightwatch-sandbox/pull/2",
+    "branchName": "nightwatch/nw-1bb5453c963a35fd"
+  }
+}

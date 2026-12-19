@@ -1,0 +1,10 @@
+{"savedAt":"2026-12-18T13:03:43.341Z","phase":"after_superstep","superstep":0,"completedNodeIds":["input"],"nextNodeIds":["investigate"]}
+{"savedAt":"2026-12-18T13:03:46.638Z","phase":"after_superstep","superstep":1,"completedNodeIds":["input","investigate"],"nextNodeIds":["policy_gate"]}
+{"savedAt":"2026-12-18T13:03:46.663Z","phase":"after_superstep","superstep":2,"completedNodeIds":["input","investigate","policy_gate"],"nextNodeIds":["engineer_attempt"]}
+{"savedAt":"2026-12-18T13:06:51.025Z","phase":"after_superstep","superstep":3,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt"],"nextNodeIds":["run_verification"]}
+{"savedAt":"2026-12-18T13:06:50.657Z","phase":"after_superstep","superstep":4,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt","run_verification"],"nextNodeIds":["verification_gate"]}
+{"savedAt":"2026-12-18T13:06:50.687Z","phase":"after_superstep","superstep":5,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt","run_verification","verification_gate"],"nextNodeIds":["reconcile_pr_intent"]}
+{"savedAt":"2026-12-18T13:06:51.898Z","phase":"after_superstep","superstep":6,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt","run_verification","verification_gate","reconcile_pr_intent"],"nextNodeIds":["create_draft_pr"]}
+{"savedAt":"2026-12-18T13:06:58.678Z","phase":"after_superstep","superstep":7,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt","run_verification","verification_gate","reconcile_pr_intent","create_draft_pr"],"nextNodeIds":["final"]}
+{"savedAt":"2026-12-18T13:06:58.685Z","phase":"after_superstep","superstep":8,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt","run_verification","verification_gate","reconcile_pr_intent","create_draft_pr","final"],"nextNodeIds":[]}
+{"savedAt":"2026-12-18T13:06:58.690Z","phase":"finished","superstep":8,"completedNodeIds":["input","investigate","policy_gate","engineer_attempt","run_verification","verification_gate","reconcile_pr_intent","create_draft_pr","final"],"nextNodeIds":[]}

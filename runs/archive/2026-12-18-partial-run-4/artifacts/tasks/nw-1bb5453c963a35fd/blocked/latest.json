@@ -1,0 +1,13 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "blocked",
+  "savedAt": "2026-12-18T14:49:21.354Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "outcome": "blocked",
+    "reasons": [
+      "Required verification service unavailable (SonarQube)"
+    ],
+    "riskClassification": "medium"
+  }
+}

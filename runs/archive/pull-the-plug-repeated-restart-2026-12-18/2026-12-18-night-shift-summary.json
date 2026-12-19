@@ -1,0 +1,18 @@
+{
+  "sessionId": "nw-session-de220727",
+  "repositoryFullName": "acme/demo",
+  "status": "completed",
+  "startedAt": "2026-12-18T13:01:11.205Z",
+  "endedAt": "2026-12-18T13:01:19.839Z",
+  "cyclesCompleted": 1,
+  "tasksProcessed": 0,
+  "recoveries": 1,
+  "recoveryCount": 2,
+  "taskStates": [
+    {
+      "taskId": "nw-drill-task-1",
+      "status": "pr_created",
+      "updatedAt": "2026-12-18T13:01:19.529Z"
+    }
+  ]
+}

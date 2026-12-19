@@ -1,0 +1,23 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "verification",
+  "attemptNumber": 1,
+  "savedAt": "2026-12-18T13:06:50.465Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "attemptNumber": 1,
+    "accepted": true,
+    "checks": {
+      "diffPolicy": "passed",
+      "test": "passed",
+      "lint": "passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "sonarqube": "passed"
+    },
+    "qualityGateStatus": "OK",
+    "failureEvidence": [],
+    "retryRecommended": false,
+    "verifiedAt": "2026-12-18T13:06:50.457Z"
+  }
+}

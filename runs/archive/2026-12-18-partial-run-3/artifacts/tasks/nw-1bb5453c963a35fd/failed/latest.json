@@ -1,0 +1,16 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "failed",
+  "savedAt": "2026-12-18T14:38:09.466Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "outcome": "failed",
+    "reason": "Remediation failed after 1 attempt(s)",
+    "attempts": 1,
+    "failureEvidence": [
+      "diffPolicy: No files were changed by the coding worker",
+      "coding: Tirion attempt was unsuccessful (warning: ~/night/.nightwatch/worktrees/nightwatch-nw-1bb5453c963a35fd was deleted and recreated as a checkout of the same repository; it continues workspace 644151667a1ceb14e1dd886a386a65ee and its sessions, workspace 644151667a1ceb14e1dd886a386a65ee, path ~/night/.nightwatch/worktrees/nightwatch-nw-1bb5453c963a35fd\nwarning: Custom provider profile \"openai_compatible\" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)\ntirion: session sess_3b48aac1f2ee92cc\ntirion: provider retry 1, rate limited, retrying in 0s, maximum messages exceeded (code 503, error code 10077)\n\nwarning: terminated; stopping after the current step, and retained background work gets one bounded grace to stop its own child processes; send the signal again to exit now, keeping only the last committed session state\ntirion: cancelled after 9m 59s, no tool calls, nvidia/nemotron-3-ultra-550b-a55b, session sess_3b)",
+      "checks: One or more required repository checks had no runnable script"
+    ]
+  }
+}

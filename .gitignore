@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime state & durable Omega data
+.nightwatch/
+
+# Runs: only the curate-able qualification evidence is tracked; ad-hoc logs stay ignored.
+runs/*
+!runs/.gitkeep
+!runs/README.md
+!runs/2026-12-18-night-shift.jsonl
+!runs/2026-12-18-night-shift-summary.json
+!runs/archive/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Coverage
+coverage/

@@ -1,0 +1,20 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "coding",
+  "attemptNumber": 1,
+  "savedAt": "2026-12-18T14:38:07.237Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "attemptNumber": 1,
+    "success": false,
+    "exitCode": 1,
+    "tirionSessionId": "sess_3b48aac1f2ee92cc",
+    "tirionOutcome": "cancelled",
+    "changedFiles": [],
+    "diffReference": "/home/apokolipzz/night/.nightwatch/worktrees/.nightwatch-tirion/nw-1bb5453c963a35fd/attempt-1.patch",
+    "summary": "Tirion exited with status=timed_out code=1 (timed out): agent error: interrupted by termination signal (SIGTERM)",
+    "error": "warning: ~/night/.nightwatch/worktrees/nightwatch-nw-1bb5453c963a35fd was deleted and recreated as a checkout of the same repository; it continues workspace 644151667a1ceb14e1dd886a386a65ee and its sessions, workspace 644151667a1ceb14e1dd886a386a65ee, path ~/night/.nightwatch/worktrees/nightwatch-nw-1bb5453c963a35fd\nwarning: Custom provider profile \"openai_compatible\" bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.openai_compatible)\ntirion: session sess_3b48aac1f2ee92cc\ntirion: provider retry 1, rate limited, retrying in 0s, maximum messages exceeded (code 503, error code 10077)\n\nwarning: terminated; stopping after the current step, and retained background work gets one bounded grace to stop its own child processes; send the signal again to exit now, keeping only the last committed session state\ntirion: cancelled after 9m 59s, no tool calls, nvidia/nemotron-3-ultra-550b-a55b, session sess_3b",
+    "startedAt": "2026-12-18T14:28:43.955Z",
+    "completedAt": "2026-12-18T14:38:07.225Z"
+  }
+}

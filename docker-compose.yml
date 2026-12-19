@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nightwatch-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nightwatch
+      POSTGRES_PASSWORD: nightwatch
+      POSTGRES_DB: nightwatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - nightwatch_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nightwatch -d nightwatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nightwatch_pgdata:

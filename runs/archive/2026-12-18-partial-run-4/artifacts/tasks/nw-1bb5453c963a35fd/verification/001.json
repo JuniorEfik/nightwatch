@@ -1,0 +1,25 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "verification",
+  "attemptNumber": 1,
+  "savedAt": "2026-12-18T14:49:21.328Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "attemptNumber": 1,
+    "accepted": false,
+    "checks": {
+      "diffPolicy": "passed",
+      "test": "passed",
+      "lint": "passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "sonarqube": "unavailable"
+    },
+    "qualityGateStatus": "UNAVAILABLE",
+    "failureEvidence": [
+      "sonarqube: SonarQube getQualityGateStatus unavailable: fetch failed"
+    ],
+    "retryRecommended": false,
+    "verifiedAt": "2026-12-18T14:49:21.321Z"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "taskId": "nw-1bb5453c963a35fd",
+  "kind": "investigation",
+  "savedAt": "2026-12-18T14:48:43.576Z",
+  "data": {
+    "taskId": "nw-1bb5453c963a35fd",
+    "problemDescription": "CI failure: CI — test: 2026-12-18T01:24:08.8500993Z not ok 1 - formatCents renders whole dollars and cents",
+    "diagnosisStatus": "confirmed_root_cause",
+    "confidenceScore": 0.9,
+    "supportingEvidence": [
+      "log: 2026-12-18T01:24:08.8500993Z not ok 1 - formatCents renders whole dollars and cents",
+      "log: 2026-12-18T01:24:08.8510386Z   error: |-",
+      "log: 2026-12-18T01:24:08.8512001Z     Expected values to be strictly equal:",
+      "log: 2026-12-18T01:24:08.8515081Z     '$2.00' !== '$19.99'",
+      "log: 2026-12-18T01:24:08.8522215Z   name: 'AssertionError'",
+      "stack: test/format.test.js:10",
+      "stack: test/total.test.js:10",
+      "job test: failed steps Run tests"
+    ],
+    "affectedFiles": [
+      "src/format.js",
+      "src/total.js"
+    ],
+    "reproduction": {
+      "attempted": true,
+      "reproduced": true,
+      "command": "node --test test/format.test.js",
+      "exitCode": 1,
+      "outputSnippet": "TAP version 13\n# Subtest: formatCents renders whole dollars and cents\nnot ok 1 - formatCents renders whole dollars and cents\n  ---\n  duration_ms: 2.093145\n  type: 'test'\n  location: '/home/apokolipzz/night-nightwatch-sandbox/test/format.test.js:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    '$2.00' !== '$19.99'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: '$19.99'\n  actual: '$2.00'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///home/apokolipzz/night-nightwatch-sandbox/test/format.test.js:6:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n# Subtest: formatCents renders zero\nok 2 - formatCents renders zero\n  ---\n  duration_ms: 0.21571\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 1\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 112.227566\n"
+    },
+    "recommendedFix": "Inspect src/format.js around the failing path and make the smallest targeted change that resolves: 2026-12-18T01:24:08.8500993Z not ok 1 - formatCents renders whole dollars and cents. Verify with the failing test test/format.test.js.",
+    "allowedFiles": [
+      "src/format.js",
+      "src/total.js"
+    ],
+    "riskClassification": "low",
+    "verificationRequirements": [
+      "test",
+      "typecheck",
+      "sonarqube"
+    ],
+    "actionable": true
+  }
+}
